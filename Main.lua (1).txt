@@ -1,29 +1,45 @@
--- Gọi UI Library từ GitHub của bạn
-local UI = loadstring(game:HttpGet("https://raw.githubusercontent.com/phamquochoa1942-png/Newuiapplehub/refs/heads/main/New%20apple%20hub"))()
+local OrionLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/phamquochoa1942-png/Quochoahub/refs/heads/main/Apple%20v5.tx"))()
 
--- Tạo cửa sổ chính
-local window = UI:CreateWindow({
-    Title = "Apple Hub Premium",
-    Subtitle = "| by Quoc Hoa",
-    Image = "rbxassetid://76048047842530"
+local Window = OrionLib:MakeWindow({
+    Name = "Apple Hub",
+    SaveConfig = true
 })
 
--- ==================== TẠO TAB ====================
-local farmTab = window:AddTab("🌾 Farm")
+local FarmTab = Window:MakeTab({
+    Name = "Auto Farm",
+    Icon = "⚔️"
+})
 
--- ==================== TAB FARM ====================
-local farmGroup = farmTab:AddLeftGroupbox("Script Farm")
+FarmTab:AddToggle({
+    Name = "Auto Farm",
+    Default = false,
+    Callback = function(state)
+        _G.AutoFarm = state
+    end,
+    Flag = "AutoFarm"
+})
 
--- 👇 Bạn tự thêm các nút chức năng vào đây sau
--- Ví dụ:
--- farmGroup:AddButton({
---     Title = "Tên script",
---     Callback = function()
---         loadstring(game:HttpGet("link_script"))()
---     end
--- })
+FarmTab:AddSlider({
+    Name = "Tốc độ đánh",
+    Min = 0.05,
+    Max = 0.5,
+    Default = 0.12,
+    Callback = function(value)
+        _G.AttackSpeed = value
+    end,
+    Flag = "AttackSpeed"
+})
 
--- ==================== HIỂN THỊ UI ====================
-UI.ToggleUI()
-print("Apple Hub Premium | by Quoc Hoa - Đã tải xong! Bấm nút tròn để mở UI")
- 
+FarmTab:AddButton({
+    Name = "Dịch chuyển đến đảo",
+    Callback = function()
+        print("Teleport!")
+    end
+})
+
+OrionLib:MakeNotification({
+    Title = "Apple Hub",
+    Content = "Chào mừng " .. game.Players.LocalPlayer.Name,
+    Duration = 3,
+    Type = "Success"
+})
